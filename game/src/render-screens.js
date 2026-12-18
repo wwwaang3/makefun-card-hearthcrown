@@ -16,13 +16,13 @@ export const TITLE_BUTTONS = {
 };
 
 export const VICTORY_BUTTONS = {
-  next: { x: 374, y: 516, w: 248, h: 50 },
-  replay: { x: 646, y: 516, w: 224, h: 50 },
+  next: { x: 396, y: 516, w: 234, h: 48 },
+  replay: { x: 648, y: 516, w: 234, h: 48 },
 };
 
 export const DEFEAT_BUTTONS = {
-  rematch: { x: 374, y: 516, w: 248, h: 50 },
-  title: { x: 646, y: 516, w: 224, h: 50 },
+  rematch: { x: 396, y: 516, w: 234, h: 48 },
+  title: { x: 648, y: 516, w: 234, h: 48 },
 };
 
 export function getTitleRivalRects() {
@@ -141,24 +141,24 @@ export function renderTitleScreen(ctx, state) {
 export function renderVictoryScreen(ctx, state) {
   renderTabletop(ctx, state);
 
-  // Subtle sunlit golden veil (never dark/muddy!)
-  ctx.fillStyle = 'rgba(255, 245, 198, 0.22)';
+  // Subtle translucent backdrop dim so background cards drop into clean visual depth
+  ctx.fillStyle = 'rgba(10, 34, 24, 0.36)';
   ctx.fillRect(0, 0, TABLE_W, TABLE_H);
 
   drawConfetti(ctx, state.anim);
 
-  const cardW = 620;
+  const cardW = 556;
   const cardH = 428;
   const cx = (TABLE_W - cardW) / 2;
   const cy = 144;
 
-  // Flanking victory hero cards peeking beside parchment
-  drawCard(ctx, CARD_BY_ID.sunblade, cx - 106, cy + 78, 118, 166, { rot: -0.14, glowColor: '#FFE066' });
-  drawCard(ctx, CARD_BY_ID.hearth_stag, cx + cardW - 12, cy + 78, 118, 166, { rot: 0.14, glowColor: '#3FE088' });
+  // Unclipped flanking hero cards cleanly outside modal edges
+  drawCard(ctx, CARD_BY_ID.sunblade, 255 - 58, cy + 122, 116, 164, { rot: -0.09, glowColor: '#FFE066' });
+  drawCard(ctx, CARD_BY_ID.hearth_stag, 1025 - 58, cy + 122, 116, 164, { rot: 0.09, glowColor: '#3FE088' });
 
   // Warm cream-ivory & emerald-gold parchment card
   ctx.save();
-  ctx.shadowColor = 'rgba(20, 62, 35, 0.45)';
+  ctx.shadowColor = 'rgba(14, 48, 28, 0.5)';
   ctx.shadowBlur = 28;
   const pGrad = ctx.createLinearGradient(cx, cy, cx, cy + cardH);
   pGrad.addColorStop(0, '#FFFDF5');
@@ -177,14 +177,14 @@ export function renderVictoryScreen(ctx, state) {
   ctx.stroke();
 
   // Radiant Emerald-Gold VICTORY Ribbon
-  const ribGrad = ctx.createLinearGradient(cx + 90, cy - 20, cx + cardW - 90, cy + 48);
+  const ribGrad = ctx.createLinearGradient(cx + 80, cy - 20, cx + cardW - 80, cy + 48);
   ribGrad.addColorStop(0, '#1B8C52');
   ribGrad.addColorStop(0.5, '#25B66B');
   ribGrad.addColorStop(1, '#1B8C52');
   ctx.fillStyle = ribGrad;
   ctx.strokeStyle = '#FFE488';
   ctx.lineWidth = 3;
-  roundRectPath(ctx, cx + 100, cy - 22, cardW - 200, 68, 18);
+  roundRectPath(ctx, cx + 92, cy - 22, cardW - 184, 68, 18);
   ctx.fill();
   ctx.stroke();
 
@@ -194,19 +194,19 @@ export function renderVictoryScreen(ctx, state) {
   ctx.fillText('VICTORY', TABLE_W / 2, cy + 24);
 
   // Portraits header neatly spaced outside center headline
-  drawPortrait(ctx, 'player', cx + 70, cy + 106, 36, 'triumphant');
-  drawPortrait(ctx, state.rivalProfile.id, cx + cardW - 70, cy + 106, 36, 'hurt');
+  drawPortrait(ctx, 'player', cx + 64, cy + 106, 34, 'triumphant');
+  drawPortrait(ctx, state.rivalProfile.id, cx + cardW - 64, cy + 106, 34, 'hurt');
 
   ctx.fillStyle = '#1D5E38';
-  ctx.font = 'bold 19px Georgia, serif';
-  ctx.fillText(`Dealt Final Blow to ${state.rivalProfile.name}!`, TABLE_W / 2, cy + 98, cardW - 244);
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.fillText(`Dealt Final Blow to ${state.rivalProfile.name}!`, TABLE_W / 2, cy + 98, cardW - 224);
   ctx.fillStyle = '#6B4817';
   ctx.font = '14px Georgia, serif';
   ctx.fillText(`Rival Hearth 0/${state.rival.maxHp}  ·  Your Hearth ${state.player.hp}/${state.player.maxHp}`, TABLE_W / 2, cy + 124);
 
   // Crisp 4-Cell Match Ledger
   const charmEarned = CHARM_BY_ID[state.earnedCharm];
-  drawLedgerGrid(ctx, cx + 40, cy + 160, cardW - 80, [
+  drawLedgerGrid(ctx, cx + 34, cy + 160, cardW - 68, [
     { label: 'FINAL SCORE', value: String(state.score), color: '#1B663E' },
     { label: 'LANES WON', value: `${state.lastTurnLanesWon || 3}/3`, color: '#1B663E' },
     { label: 'BEST COMBO', value: state.bestCombo, color: '#B06C09' },
@@ -234,20 +234,20 @@ export function renderVictoryScreen(ctx, state) {
 export function renderDefeatScreen(ctx, state) {
   renderTabletop(ctx, state);
 
-  ctx.fillStyle = 'rgba(255, 225, 220, 0.22)';
+  ctx.fillStyle = 'rgba(36, 12, 16, 0.42)';
   ctx.fillRect(0, 0, TABLE_W, TABLE_H);
 
-  const cardW = 620;
+  const cardW = 556;
   const cardH = 428;
   const cx = (TABLE_W - cardW) / 2;
   const cy = 144;
 
-  // Flanking ember/tide rival showcase cards
-  drawCard(ctx, CARD_BY_ID.hearth_drake, cx - 106, cy + 78, 118, 166, { rot: -0.14, glowColor: '#FF6B78' });
-  drawCard(ctx, CARD_BY_ID.kiln_titan, cx + cardW - 12, cy + 78, 118, 166, { rot: 0.14, glowColor: '#FF6B78' });
+  // Unclipped flanking ember rival showcase cards outside modal edges
+  drawCard(ctx, CARD_BY_ID.hearth_drake, 255 - 58, cy + 122, 116, 164, { rot: -0.09, glowColor: '#FF6B78' });
+  drawCard(ctx, CARD_BY_ID.kiln_titan, 1025 - 58, cy + 122, 116, 164, { rot: 0.09, glowColor: '#FF6B78' });
 
   ctx.save();
-  ctx.shadowColor = 'rgba(72, 14, 18, 0.45)';
+  ctx.shadowColor = 'rgba(56, 10, 14, 0.5)';
   ctx.shadowBlur = 28;
   const pGrad = ctx.createLinearGradient(cx, cy, cx, cy + cardH);
   pGrad.addColorStop(0, '#FFFBF5');
@@ -266,14 +266,14 @@ export function renderDefeatScreen(ctx, state) {
   ctx.stroke();
 
   // Unmistakable Ruby-Crimson DEFEAT Wax-Seal Ribbon
-  const ribGrad = ctx.createLinearGradient(cx + 90, cy - 20, cx + cardW - 90, cy + 48);
+  const ribGrad = ctx.createLinearGradient(cx + 80, cy - 20, cx + cardW - 80, cy + 48);
   ribGrad.addColorStop(0, '#A61D28');
   ribGrad.addColorStop(0.5, '#DC3744');
   ribGrad.addColorStop(1, '#A61D28');
   ctx.fillStyle = ribGrad;
   ctx.strokeStyle = '#FFE299';
   ctx.lineWidth = 3;
-  roundRectPath(ctx, cx + 100, cy - 22, cardW - 200, 68, 18);
+  roundRectPath(ctx, cx + 92, cy - 22, cardW - 184, 68, 18);
   ctx.fill();
   ctx.stroke();
 
@@ -283,17 +283,17 @@ export function renderDefeatScreen(ctx, state) {
   ctx.fillText('DEFEAT', TABLE_W / 2, cy + 24);
 
   // Triumphant Rival portrait vs fallen Player neatly spaced
-  drawPortrait(ctx, state.rivalProfile.id, cx + 70, cy + 106, 36, 'triumphant');
-  drawPortrait(ctx, 'player', cx + cardW - 70, cy + 106, 36, 'hurt');
+  drawPortrait(ctx, state.rivalProfile.id, cx + 64, cy + 106, 34, 'triumphant');
+  drawPortrait(ctx, 'player', cx + cardW - 64, cy + 106, 34, 'hurt');
 
   ctx.fillStyle = '#8F1924';
-  ctx.font = 'bold 19px Georgia, serif';
-  ctx.fillText(`Hearth Breached by ${state.rivalProfile.name}`, TABLE_W / 2, cy + 98, cardW - 244);
+  ctx.font = 'bold 18px Georgia, serif';
+  ctx.fillText(`Hearth Breached by ${state.rivalProfile.name}`, TABLE_W / 2, cy + 98, cardW - 224);
   ctx.fillStyle = '#5E3824';
   ctx.font = '14px Georgia, serif';
   ctx.fillText(`Rival Hearth ${state.rival.hp}/${state.rival.maxHp}  ·  Your Hearth 0/${state.player.maxHp}`, TABLE_W / 2, cy + 124);
 
-  drawLedgerGrid(ctx, cx + 40, cy + 160, cardW - 80, [
+  drawLedgerGrid(ctx, cx + 34, cy + 160, cardW - 68, [
     { label: 'FINAL SCORE', value: String(state.score), color: '#8C1D27' },
     { label: 'TURN REACHED', value: `Turn ${state.turn}`, color: '#7A3E1D' },
     { label: 'BEST COMBO', value: state.bestCombo, color: '#9C5C08' },

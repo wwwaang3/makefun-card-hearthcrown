@@ -146,20 +146,20 @@ export function getHandCardRects(state) {
   const hand = state.player ? state.player.hand : [];
   const count = hand.length;
   if (count === 0) return [];
-  const cardW = 114;
-  const cardH = 158;
-  const spread = count <= 4 ? 124 : count === 5 ? 112 : 98;
+  const cardW = 110;
+  const cardH = 148;
+  const spread = count <= 4 ? 120 : count === 5 ? 108 : 96;
   const baseCx = 640;
-  const baseY = 550;
+  const baseY = 532;
 
   return hand.map((card, i) => {
     const rel = i - (count - 1) / 2;
     const x = baseCx + rel * spread - cardW / 2;
-    const arcY = Math.abs(rel) * Math.abs(rel) * 5.2;
+    const arcY = Math.abs(rel) * Math.abs(rel) * 3.0;
     const isFocused = state.hoveredCard === i || state.selectedCard === i;
-    const lift = isFocused ? -34 : 0;
+    const lift = isFocused ? -26 : 0;
     const y = baseY + arcY + lift;
-    const rot = isFocused ? rel * 0.015 : rel * 0.045;
+    const rot = isFocused ? rel * 0.014 : rel * 0.04;
     return { card, index: i, x, y, w: cardW, h: cardH, cx: x + cardW / 2, cy: y + cardH / 2, rot, isFocused };
   });
 }

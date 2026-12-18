@@ -36,11 +36,11 @@ export const TABLE_H = 720;
 /** Canonical rects for the 3 lanes and surrounding tabletop rails in 1280x720 space. */
 export function getTableLayout() {
   const laneW = 248;
-  const laneH = 398;
+  const laneH = 384;
   const gap = 22;
   const totalW = laneW * 3 + gap * 2;
   const startX = Math.round((TABLE_W - totalW) / 2);
-  const startY = 124;
+  const startY = 122;
 
   const lanes = LANES.map((lane, i) => {
     const x = startX + i * (laneW + gap);
@@ -54,8 +54,8 @@ export function getTableLayout() {
       cx: x + laneW / 2,
       cy: y + laneH / 2,
       rivalY: y + 36,
-      clashY: y + 182,
-      playerY: y + 210,
+      clashY: y + 178,
+      playerY: y + 206,
     };
   });
 
@@ -76,11 +76,11 @@ export function getTableLayout() {
 /** Compute player card slot coordinates inside a lane (up to 3 slotted cards neatly overlapped). */
 export function getLaneCardAnchor(laneRect, isPlayer, slotIndex, totalInSide) {
   const count = Math.max(1, totalInSide);
-  const cardW = 102;
-  const cardH = 136;
+  const cardW = 100;
+  const cardH = 132;
   const spread = count === 1 ? 0 : count === 2 ? 78 : 54;
   const offset = (slotIndex - (count - 1) / 2) * spread;
   const x = laneRect.cx + offset - cardW / 2;
-  const y = isPlayer ? laneRect.playerY + 6 : laneRect.rivalY + 4;
+  const y = isPlayer ? laneRect.playerY + 4 : laneRect.rivalY + 4;
   return { x, y, w: cardW, h: cardH, cx: x + cardW / 2, cy: y + cardH / 2 };
 }

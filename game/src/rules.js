@@ -195,9 +195,9 @@ export function playPlayerCard(state, handIdx, laneIdx, silent = false) {
     if (ev.partnerLaneIdx >= 0 && ev.partnerLaneIdx !== laneIdx) {
       const pRect = layout.lanes[ev.partnerLaneIdx];
       spawnSynergyBeam(state.anim, pRect.cx, pRect.playerY + 56, slotPos.cx, slotPos.cy, ev.synergy.color, ev.synergy.name);
-      spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 38, `+${ev.bonusAtk} ATK SYNERGY`, ev.synergy.color);
+      spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 36, `+${ev.bonusAtk} ATK SYNERGY`, ev.synergy.color);
     } else {
-      spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 38, `${ev.synergy.name}!`, ev.synergy.color);
+      spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 36, `${ev.synergy.name}!`, ev.synergy.color);
     }
     if (!silent) audio.comboChime();
   } else if (ev.counterParry) {
@@ -206,7 +206,7 @@ export function playPlayerCard(state, handIdx, laneIdx, silent = false) {
       state.bestComboValue = 20;
       state.bestCombo = 'COUNTER-PARRY';
     }
-    spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 38, 'COUNTER-PARRY!', '#8BE6FF');
+    spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 36, 'COUNTER-PARRY!', '#8BE6FF');
     if (!silent) audio.parryRing();
   } else if (ev.resonanceCount >= 2) {
     state.combosTriggered++;
@@ -215,7 +215,7 @@ export function playPlayerCard(state, handIdx, laneIdx, silent = false) {
       state.bestComboValue = 18;
       state.bestCombo = resName;
     }
-    spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 38, `+${ev.bonusAtk} RESONANCE`, '#FFE182');
+    spawnCallout(state.anim, targetRect.cx, targetRect.y + targetRect.h - 36, `+${ev.bonusAtk} RESONANCE`, '#FFE182');
     if (!silent) audio.comboChime();
   } else if (!silent) {
     audio.cardSnap();
